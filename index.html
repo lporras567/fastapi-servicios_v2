@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FastAPI + PostgreSQL · Servicios Ciudadanos · SENA ADSO</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">🏛️</div>
+    <div>
+      <div class="brand-name">FastAPI + PostgreSQL</div>
+      <div class="brand-sub">SENA ADSO 228118 · 8 semanas</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-label">Semanas del curso</div>
+    <a href="#sem1" class="nav-item active"><span class="nav-num">S1</span><span>Entorno + Primeros pasos</span></a>
+    <a href="#sem2" class="nav-item"><span class="nav-num">S2</span><span>Modelos + SQLAlchemy</span></a>
+    <a href="#sem3" class="nav-item"><span class="nav-num">S3</span><span>CRUD + Frontend 1</span><span class="fe-badge">FE</span></a>
+    <a href="#sem4" class="nav-item"><span class="nav-num">S4</span><span>JWT + Frontend 2</span><span class="fe-badge">FE</span></a>
+    <a href="#sem5" class="nav-item"><span class="nav-num">S5</span><span>Relaciones + Frontend 3</span><span class="fe-badge">FE</span></a>
+    <a href="#sem6" class="nav-item"><span class="nav-num">S6</span><span>Filtros + Frontend 4</span><span class="fe-badge">FE</span></a>
+    <a href="#sem7" class="nav-item"><span class="nav-num">S7</span><span>Integrador + Frontend 5</span><span class="fe-badge">FE</span></a>
+    <a href="#sem8" class="nav-item"><span class="nav-num">S8</span><span>Despliegue y cierre</span><span class="fe-badge">FE</span></a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="progress-label">Progreso del curso</div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:12%"></div></div>
+    <div class="progress-text" id="progressText">Semana 1 de 8</div>
+    <div class="legend">
+      <span class="leg-be">⬛ Backend</span>
+      <span class="leg-fe">🟩 Frontend</span>
+    </div>
+  </div>
+</aside>
+
+<button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+<div class="overlay" id="overlay"></div>
+
+<main class="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">Guía de Aprendizaje SENA ADSO 228118 · 2026</div>
+    <h1 class="hero-title">FastAPI +<br><em>PostgreSQL</em></h1>
+    <p class="hero-desc">8 semanas · Backend completo con autenticación JWT, relaciones, filtros y exportación. Frontend de prueba paralelo desde la semana 3 para ver funcionar la API en tiempo real.</p>
+    <div class="hero-chips">
+      <span class="chip be-chip">Python 3.11+</span>
+      <span class="chip be-chip">FastAPI</span>
+      <span class="chip be-chip">PostgreSQL 16</span>
+      <span class="chip be-chip">SQLAlchemy</span>
+      <span class="chip be-chip">JWT + bcrypt</span>
+      <span class="chip fe-chip">JS Vainilla</span>
+      <span class="chip fe-chip">Tailwind CDN</span>
+      <span class="chip fe-chip">fetch API</span>
+    </div>
+    <div class="week-overview">
+      <div class="wo-title">Distribución de semanas</div>
+      <div class="wo-grid">
+        <div class="wo-week be-only"><div class="wo-num">S1</div><div class="wo-label">Entorno + FastAPI</div><div class="wo-sub">Solo Backend · 8h</div></div>
+        <div class="wo-week be-only"><div class="wo-num">S2</div><div class="wo-label">SQLAlchemy</div><div class="wo-sub">Solo Backend · 8h</div></div>
+        <div class="wo-week both"><div class="wo-num">S3</div><div class="wo-label">CRUD</div><div class="wo-sub">BE 8h + FE 2h</div></div>
+        <div class="wo-week both"><div class="wo-num">S4</div><div class="wo-label">JWT Auth</div><div class="wo-sub">BE 8h + FE 2h</div></div>
+        <div class="wo-week both"><div class="wo-num">S5</div><div class="wo-label">Relaciones</div><div class="wo-sub">BE 8h + FE 2h</div></div>
+        <div class="wo-week both"><div class="wo-num">S6</div><div class="wo-label">Filtros</div><div class="wo-sub">BE 4h + FE 2h</div></div>
+        <div class="wo-week both"><div class="wo-num">S7</div><div class="wo-label">Integrador</div><div class="wo-sub">BE 4h + FE 3h</div></div>
+        <div class="wo-week fe-only"><div class="wo-num">S8</div><div class="wo-label">Despliegue</div><div class="wo-sub">Cierre · 3h</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SEMANA 1 ══════════════════════════════════════════════ -->
+  <section class="week-section" id="sem1">
+    <div class="week-header be">
+      <div class="wh-left">
+        <div class="week-num">Semana 1</div>
+        <div class="week-title">Entorno de Desarrollo y Primeros Pasos con FastAPI</div>
+        <div class="week-sub">Módulos 0 y 1 · 8 horas · Solo Backend</div>
+      </div>
+      <div class="week-tags"><span class="tag-be">Backend</span></div>
+    </div>
+
+    <div class="week-body">
+      <div class="tab-bar" data-week="1">
+        <button class="tab-btn active" data-tab="be">⬛ Backend</button>
+      </div>
+      <div class="tab-content active" id="tab-1-be">
+
+        <div class="objetivo-box"><strong>Resultado:</strong> Entorno configurado, API respondiendo en <code>/docs</code> con estructura profesional de carpetas.</div>
+
+        <div class="steps-wrap">
+          <div class="step">
+            <div class="step-header"><span class="step-letter">A</span><span class="step-title">Estructura del proyecto — crear todas las carpetas y archivos vacíos</span></div>
+            <div class="info-box info">
+              <div class="ib-title">💡 Crear la estructura completa desde el inicio aunque los archivos estén vacíos</div>
+              <div class="ib-text">
+                Es mejor crear todos los archivos desde el principio con contenido mínimo
+                para que <code>main.py</code> pueda importarlos sin errores. Los archivos
+                marcados con ⏳ se completan en semanas posteriores pero deben existir
+                desde ya con al menos el router vacío.
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">bash · árbol de carpetas completo</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code">servicios_ciudadanos/
+├── app/
+│   ├── __init__.py          ← archivo vacío (obligatorio)
+│   ├── main.py              ← Punto de entrada FastAPI  [Semana 1]
+│   ├── database.py          ← Conexión PostgreSQL       [Semana 1]
+│   ├── models.py            ← Tablas ORM                [Semana 2]
+│   ├── schemas.py           ← Validación Pydantic       [Semana 1 base / Semana 3 completo]
+│   ├── auth.py              ← JWT + bcrypt              [Semana 4]
+│   ├── dependencies.py      ← get_current_user          [Semana 4]
+│   └── routers/
+│       ├── __init__.py      ← archivo vacío (obligatorio)
+│       ├── ciudadanos.py    ← router mínimo             [Semana 1 mínimo / Semana 3 completo]
+│       ├── servicios.py     ← router mínimo             [Semana 1 mínimo / Semana 3 completo]
+│       ├── auth.py          ← login y registro          [Semana 4]
+│       └── solicitudes.py   ← CRUD solicitudes          [Semana 5]
+├── .env                     ← NUNCA a GitHub
+├── .env.example
+├── .gitignore
+└── requirements.txt</code></pre>
+            </div>
+
+            <div class="aclaracion-box">
+              <div class="ac-title">📋 Crear estos archivos en Semana 1 — contenido mínimo</div>
+              <div class="ac-grid">
+                <div class="ac-file"><span class="ac-icon">1</span><code>app/__init__.py</code><span class="ac-note">Archivo vacío — solo crearlo</span></div>
+                <div class="ac-file"><span class="ac-icon">2</span><code>app/routers/__init__.py</code><span class="ac-note">Archivo vacío — solo crearlo</span></div>
+                <div class="ac-file"><span class="ac-icon">3</span><code>app/routers/ciudadanos.py</code><span class="ac-note">Router mínimo — ver paso G abajo</span></div>
+                <div class="ac-file"><span class="ac-icon">4</span><code>app/routers/servicios.py</code><span class="ac-note">Router mínimo — ver paso G abajo</span></div>
+                <div class="ac-file"><span class="ac-icon">⏳</span><code>app/models.py</code><span class="ac-note">Se crea en Semana 2</span></div>
+                <div class="ac-file"><span class="ac-icon">⏳</span><code>app/auth.py</code><span class="ac-note">Se crea en Semana 4</span></div>
+                <div class="ac-file"><span class="ac-icon">⏳</span><code>app/dependencies.py</code><span class="ac-note">Se crea en Semana 4</span></div>
+                <div class="ac-file"><span class="ac-icon">⏳</span><code>app/routers/solicitudes.py</code><span class="ac-note">Se crea en Semana 5</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header"><span class="step-letter">B</span><span class="step-title">Crear la base de datos en PostgreSQL — ANTES de arrancar uvicorn</span></div>
+            <div class="info-box warn">
+              <div class="ib-title">⚠ La base de datos debe existir antes de arrancar uvicorn</div>
+              <div class="ib-text">
+                SQLAlchemy puede crear las tablas automáticamente con <code>create_all()</code>,
+                pero <strong>no puede crear la base de datos</strong>. Esa tarea es manual y
+                debe hacerse una sola vez antes del primer arranque. Si se omite este paso
+                uvicorn falla con: <em>"database servicios_ciudadanos does not exist"</em>.
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">sql · pgAdmin o psql</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>-- Opción 1: desde pgAdmin (recomendada para principiantes)
+-- 1. Abrir pgAdmin
+-- 2. Clic derecho en "Databases" → "Create" → "Database"
+-- 3. Name: servicios_ciudadanos
+-- 4. Owner: postgres
+-- 5. Clic en "Save"
+
+-- Opción 2: desde terminal psql
+psql -U postgres
+CREATE DATABASE servicios_ciudadanos;
+\l                   -- verificar que aparece en la lista
+\q                   -- salir de psql</code></pre>
+            </div>
+            <div class="info-box info">
+              <div class="ib-title">💡 Las tablas se crean solas — la BD no</div>
+              <div class="ib-text">
+                Resumen del proceso completo en orden:
+                <br>1. Crear la BD manualmente en pgAdmin o psql (este paso)
+                <br>2. Configurar la cadena de conexión en <code>.env</code>
+                <br>3. Arrancar uvicorn → SQLAlchemy crea las tablas automáticamente
+                <br>4. Insertar datos de prueba en pgAdmin
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header"><span class="step-letter">C</span><span class="step-title">Entorno virtual e instalación de dependencias</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">bash</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>python -m venv venv
+venv\Scripts\activate          # Windows
+source venv/bin/activate       # Linux/macOS
+
+pip install fastapi uvicorn sqlalchemy psycopg2-binary
+pip install "pydantic[email]"
+pip install python-dotenv passlib[bcrypt] python-jose[cryptography]
+pip install python-multipart
+pip freeze > requirements.txt</code></pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header"><span class="step-letter">D</span><span class="step-title">.env — Variables de entorno</span></div>
+            <div class="info-box warn"><div class="ib-title">⚠ NUNCA subir .env a GitHub</div><div class="ib-text">Agrega <code>.env</code> a <code>.gitignore</code> desde el primer día.</div></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">env</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>DATABASE_URL=postgresql://postgres:TU_CONTRASENA@localhost:5432/servicios_ciudadanos
+SECRET_KEY=clave-secreta-larga-cambiar-en-produccion
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30</code></pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header"><span class="step-letter">E</span><span class="step-title">database.py</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · app/database.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker, DeclarativeBase
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+DATABASE_URL = os.getenv("DATABASE_URL")
+engine       = create_engine(DATABASE_URL)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+class Base(DeclarativeBase):
+    pass
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()</code></pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header"><span class="step-letter">F</span><span class="step-title">main.py — versión completa y definitiva</span></div>
+            <div class="info-box warn">
+              <div class="ib-title">⚠ Este es el main.py completo que usará durante todo el curso</div>
+              <div class="ib-text">
+                Copiarlo exactamente como aparece aquí. Las líneas comentadas
+                (<code># app.include_router(solicitudes.router)</code>) se van
+                descomentando semana a semana a medida que se crean los routers.
+                <strong>No borrar ninguna línea</strong> — solo quitar el <code>#</code>
+                cuando el archivo correspondiente exista.
+              </div>
+            </div>
+            <div class="info-box warn">
+              <div class="ib-title">⚠ La línea más importante: <code>from app import models</code></div>
+              <div class="ib-text">
+                Sin esta línea SQLAlchemy no conoce los modelos y
+                <code>create_all()</code> no crea ninguna tabla en PostgreSQL.
+                El error que produce es: <em>"no existe la relación «servicios»"</em>.
+                Siempre debe estar presente aunque no se use directamente en este archivo.
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · app/main.py — VERSIÓN COMPLETA</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from app.database import engine, Base
+from app import models                          # ← OBLIGATORIO para crear tablas
+from app.routers import ciudadanos, servicios   # ← Semana 1: estos dos
+# from app.routers import solicitudes           # ← Descomentar en Semana 5
+# from app.routers import auth as auth_router   # ← Descomentar en Semana 4
+
+app = FastAPI(
+    title="API Servicios Ciudadanos",
+    description="Sistema de gestión de trámites municipales",
+    version="1.0.0"
+)
+
+# CORS: permite que el frontend (puerto 5500) consuma la API (puerto 8001)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],       # En producción cambiar por el dominio real
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Crear tablas en PostgreSQL al arrancar (solo si no existen)
+@app.on_event("startup")
+def startup():
+    Base.metadata.create_all(bind=engine)
+
+# Registrar routers
+app.include_router(ciudadanos.router)
+app.include_router(servicios.router)
+# app.include_router(solicitudes.router)        # ← Descomentar en Semana 5
+# app.include_router(auth_router.router)        # ← Descomentar en Semana 4
+
+@app.get("/")
+def raiz():
+    return {"estado": "activo", "docs": "/docs", "version": "1.0.0"}
+
+# ── CÓMO ARRANCAR ────────────────────────────────────────────
+# Puerto 8000 (predeterminado):
+#   uvicorn app.main:app --reload
+#
+# Puerto alternativo si el 8000 está ocupado (Windows):
+#   python -m uvicorn app.main:app --reload --port 8001
+#
+# Verificar en el navegador:
+#   http://127.0.0.1:8001/docs  ← Swagger UI con todos los endpoints</code></pre>
+            </div>
+
+            <div class="aclaracion-box">
+              <div class="ac-title">📅 Qué se descomenta en cada semana</div>
+              <div class="ac-grid">
+                <div class="ac-file"><span class="ac-icon">S1</span><code>ciudadanos.router</code><span class="ac-note">Activo desde el inicio</span></div>
+                <div class="ac-file"><span class="ac-icon">S1</span><code>servicios.router</code><span class="ac-note">Activo desde el inicio</span></div>
+                <div class="ac-file"><span class="ac-icon">S4</span><code>auth_router.router</code><span class="ac-note">Descomentar cuando exista <code>app/routers/auth.py</code></span></div>
+                <div class="ac-file"><span class="ac-icon">S5</span><code>solicitudes.router</code><span class="ac-note">Descomentar cuando exista <code>app/routers/solicitudes.py</code></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header"><span class="step-letter">G</span><span class="step-title">schemas.py — base inicial (se amplía en Semana 3)</span></div>
+            <div class="info-box warn">
+              <div class="ib-title">⚠ requiere_cita debe ser Optional[bool] = None</div>
+              <div class="ib-text">
+                Si se declara como <code>bool = False</code>, el PATCH falla cuando el campo
+                no se envía porque Pydantic recibe <code>None</code> y no lo acepta como bool.
+                Usar siempre <code>Optional[bool] = None</code> en campos booleanos opcionales.
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · app/schemas.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>from pydantic import BaseModel, EmailStr
+from datetime import datetime
+from typing import Optional
+
+# ── CIUDADANO ────────────────────────────────────────────────
+class CiudadanoBase(BaseModel):
+    nombre:           str
+    apellido:         str
+    numero_documento: str
+    correo:           EmailStr
+    municipio:        str
+
+class CiudadanoCreate(CiudadanoBase):
+    contrasena: str          # Solo en Create, NUNCA en Response
+
+class CiudadanoResponse(CiudadanoBase):
+    id:             int
+    activo:         bool
+    fecha_registro: datetime
+    model_config = {"from_attributes": True}
+
+# ── SERVICIO ─────────────────────────────────────────────────
+class ServicioBase(BaseModel):
+    nombre:               str
+    descripcion:          Optional[str]  = None
+    categoria:            str
+    tiempo_respuesta_dias: int           = 5
+    costo:                float          = 0.0
+    requiere_cita:        Optional[bool] = None  # Optional para que PATCH no falle
+
+class ServicioCreate(ServicioBase):
+    pass
+
+class ServicioUpdate(BaseModel):
+    nombre:               Optional[str]  = None
+    descripcion:          Optional[str]  = None
+    categoria:            Optional[str]  = None
+    tiempo_respuesta_dias: Optional[int] = None
+    costo:                Optional[float]= None
+    requiere_cita:        Optional[bool] = None
+    activo:               Optional[bool] = None
+
+class ServicioResponse(ServicioBase):
+    id:     int
+    activo: bool
+    model_config = {"from_attributes": True}</code></pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header"><span class="step-letter">H</span><span class="step-title">Routers mínimos — necesarios para que main.py arranque</span></div>
+            <div class="info-box warn">
+              <div class="ib-title">⚠ main.py importa estos routers — deben existir desde Semana 1</div>
+              <div class="ib-text">
+                Si <code>ciudadanos.py</code> o <code>servicios.py</code> no existen,
+                uvicorn falla con <code>ModuleNotFoundError</code> al arrancar.
+                Crear estos archivos con el contenido mínimo de abajo.
+                En Semana 3 se reemplaza el contenido con el CRUD completo.
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · app/routers/ciudadanos.py — versión Semana 1</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code># app/routers/ciudadanos.py
+# Semana 1: router mínimo para que main.py arranque
+# Semana 3: se agrega el CRUD completo aquí
+
+from fastapi import APIRouter
+
+router = APIRouter(prefix="/ciudadanos", tags=["Ciudadanos"])
+
+@router.get("/")
+def listar_ciudadanos():
+    return []  # Se conecta a la BD en Semana 3</code></pre>
+            </div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · app/routers/servicios.py — versión Semana 1</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code># app/routers/servicios.py
+# Semana 1: router mínimo para que main.py arranque
+# Semana 3: se agrega el CRUD completo aquí
+
+from fastapi import APIRouter
+
+router = APIRouter(prefix="/servicios", tags=["Servicios"])
+
+@router.get("/")
+def listar_servicios():
+    return []  # Se conecta a la BD en Semana 3</code></pre>
+            </div>
+
+            <div class="aclaracion-box">
+              <div class="ac-title">📋 Estado de cada archivo al final de Semana 1</div>
+              <div class="ac-grid">
+                <div class="ac-file"><span class="ac-icon">✅</span><code>app/__init__.py</code><span class="ac-note">Vacío — creado</span></div>
+                <div class="ac-file"><span class="ac-icon">✅</span><code>app/main.py</code><span class="ac-note">Completo — con models, CORS, startup, routers</span></div>
+                <div class="ac-file"><span class="ac-icon">✅</span><code>app/database.py</code><span class="ac-note">Completo — conexión PostgreSQL</span></div>
+                <div class="ac-file"><span class="ac-icon">✅</span><code>app/schemas.py</code><span class="ac-note">Base — se amplía en S3</span></div>
+                <div class="ac-file"><span class="ac-icon">✅</span><code>app/routers/__init__.py</code><span class="ac-note">Vacío — creado</span></div>
+                <div class="ac-file"><span class="ac-icon">✅</span><code>app/routers/ciudadanos.py</code><span class="ac-note">Mínimo — GET / devuelve lista vacía</span></div>
+                <div class="ac-file"><span class="ac-icon">✅</span><code>app/routers/servicios.py</code><span class="ac-note">Mínimo — GET / devuelve lista vacía</span></div>
+                <div class="ac-file"><span class="ac-icon">⏳</span><code>app/models.py</code><span class="ac-note">Se crea en Semana 2</span></div>
+                <div class="ac-file"><span class="ac-icon">⏳</span><code>app/auth.py</code><span class="ac-note">Se crea en Semana 4</span></div>
+                <div class="ac-file"><span class="ac-icon">⏳</span><code>app/dependencies.py</code><span class="ac-note">Se crea en Semana 4</span></div>
+                <div class="ac-file"><span class="ac-icon">⏳</span><code>app/routers/solicitudes.py</code><span class="ac-note">Se crea en Semana 5</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="entregable-box">
+          <div class="ent-title">✅ Entregables Semana 1</div>
+          <ul>
+            <li>Captura de la terminal con uvicorn corriendo sin errores en puerto 8000 o 8001</li>
+            <li>Captura de <code>http://127.0.0.1:8001/docs</code> mostrando los endpoints GET /ciudadanos/ y GET /servicios/</li>
+            <li>Captura de pgAdmin con la BD <code>servicios_ciudadanos</code> creada</li>
+            <li>Captura de la estructura de carpetas en VS Code con todos los archivos de Semana 1 creados</li>
+            <li><code>requirements.txt</code> con todas las dependencias instaladas</li>
+          </ul>
+        </div>
+      </div><!-- /tab-1-be -->
+    </div>
+  </section>
+
+  <!-- ══ SEMANA 2 ══════════════════════════════════════════════ -->
+  <section class="week-section" id="sem2">
+    <div class="week-header be">
+      <div class="wh-left">
+        <div class="week-num">Semana 2</div>
+        <div class="week-title">Modelos SQLAlchemy y Base de Datos</div>
+        <div class="week-sub">Módulo 2 · 8 horas · Solo Backend</div>
+      </div>
+      <div class="week-tags"><span class="tag-be">Backend</span></div>
+    </div>
+    <div class="week-body">
+      <div class="tab-bar" data-week="2">
+        <button class="tab-btn active" data-tab="be">⬛ Backend</button>
+      </div>
+      <div class="tab-content active" id="tab-2-be">
+
+        <div class="objetivo-box"><strong>Resultado:</strong> 3 tablas creadas en PostgreSQL con relaciones ORM. Datos de prueba verificables en pgAdmin.</div>
+
+        <div class="steps-wrap">
+          <div class="step">
+            <div class="step-header"><span class="step-letter">A</span><span class="step-title">models.py — Las tres tablas</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · app/models.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>from sqlalchemy import Column, Integer, String, Float, Boolean, DateTime, Text, ForeignKey
+from sqlalchemy.orm import relationship
+from datetime import datetime, timezone
+from app.database import Base
+
+class Ciudadano(Base):
+    __tablename__ = "ciudadanos"
+    id               = Column(Integer, primary_key=True, index=True)
+    nombre           = Column(String(100), nullable=False)
+    apellido         = Column(String(100), nullable=False)
+    numero_documento = Column(String(20), unique=True, nullable=False, index=True)
+    tipo_documento   = Column(String(20), default="CC")
+    correo           = Column(String(150), unique=True, nullable=False)
+    telefono         = Column(String(20), nullable=True)
+    municipio        = Column(String(100), nullable=False)
+    contrasena_hash  = Column(String(255), nullable=False)
+    activo           = Column(Boolean, default=True)
+    fecha_registro   = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+    solicitudes      = relationship("Solicitud", back_populates="ciudadano")
+
+class Servicio(Base):
+    __tablename__ = "servicios"
+    id                    = Column(Integer, primary_key=True, index=True)
+    nombre                = Column(String(200), nullable=False)
+    descripcion           = Column(Text, nullable=True)
+    categoria             = Column(String(100), nullable=False)
+    tiempo_respuesta_dias = Column(Integer, default=5)
+    costo                 = Column(Float, default=0.0)
+    requiere_cita         = Column(Boolean, default=False)
+    activo                = Column(Boolean, default=True)
+    solicitudes           = relationship("Solicitud", back_populates="servicio")
+
+class Solicitud(Base):
+    __tablename__   = "solicitudes"
+    id              = Column(Integer, primary_key=True, index=True)
+    id_ciudadano    = Column(Integer, ForeignKey("ciudadanos.id"), nullable=False)
+    id_servicio     = Column(Integer, ForeignKey("servicios.id"), nullable=False)
+    fecha_solicitud = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+    estado          = Column(String(30), default="pendiente")
+    observaciones   = Column(Text, nullable=True)
+    ciudadano       = relationship("Ciudadano", back_populates="solicitudes")
+    servicio        = relationship("Servicio", back_populates="solicitudes")</code></pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header"><span class="step-letter">B</span><span class="step-title">Patrón Depends(get_db) — inyección de sesión de BD</span></div>
+            <div class="info-box info">
+              <div class="ib-title">💡 ¿En qué archivo va este código y cuándo se usa?</div>
+              <div class="ib-text">
+                Este fragmento va en <code>app/routers/servicios.py</code>. En la <strong>Semana 2</strong> se crea ese archivo
+                con solo este endpoint GET para entender el patrón <code>Depends(get_db)</code>.
+                En la <strong>Semana 3</strong> ese mismo archivo se reemplaza con el CRUD completo
+                (POST, GET, PUT, PATCH, DELETE). No son dos archivos distintos — es el mismo
+                archivo que evoluciona semana a semana.
+              </div>
+            </div>
+            <div class="info-box warn">
+              <div class="ib-title">⚠ Orden de creación de archivos en Semana 2</div>
+              <div class="ib-text">
+                Primero crear <code>app/routers/servicios.py</code> con el ejemplo de abajo.
+                Luego registrar el router en <code>app/main.py</code> con
+                <code>app.include_router(servicios.router)</code>.
+                Sin ese registro, FastAPI no expone los endpoints aunque el archivo exista.
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · app/routers/servicios.py — versión Semana 2 (solo GET)</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code># app/routers/servicios.py
+# SEMANA 2: solo el endpoint GET para aprender el patrón Depends(get_db)
+# SEMANA 3: este archivo se reemplaza con el CRUD completo
+
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from app.database import get_db
+from app.models import Servicio
+
+router = APIRouter(prefix="/servicios", tags=["Servicios"])
+
+@router.get("/")
+def listar_servicios(db: Session = Depends(get_db)):
+    # db es una sesión activa a PostgreSQL
+    # FastAPI la abre antes de ejecutar esta función
+    # y la cierra automáticamente al terminar
+    servicios = db.query(Servicio).all()
+    return servicios</code></pre>
+            </div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · app/main.py — registrar el router</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code># Agregar en app/main.py para que FastAPI exponga el endpoint
+from app.routers import servicios
+
+app.include_router(servicios.router)
+
+# Verificar en: http://localhost:8000/docs
+# Debe aparecer GET /servicios/ en la documentación</code></pre>
+            </div>
+            <div class="aclaracion-box">
+              <div class="ac-title">📂 Estructura de archivos al final de la Semana 2</div>
+              <div class="ac-grid">
+                <div class="ac-file"><span class="ac-icon">✅</span><code>app/database.py</code><span class="ac-note">Contiene <code>get_db()</code></span></div>
+                <div class="ac-file"><span class="ac-icon">✅</span><code>app/models.py</code><span class="ac-note">Contiene <code>Servicio</code>, <code>Ciudadano</code>, <code>Solicitud</code></span></div>
+                <div class="ac-file"><span class="ac-icon">✅</span><code>app/routers/servicios.py</code><span class="ac-note">Solo GET / con el patrón Depends</span></div>
+                <div class="ac-file"><span class="ac-icon">✅</span><code>app/main.py</code><span class="ac-note">Registra el router con <code>include_router()</code></span></div>
+                <div class="ac-file"><span class="ac-icon">⏳</span><code>app/routers/ciudadanos.py</code><span class="ac-note">Se completa en Semana 3</span></div>
+                <div class="ac-file"><span class="ac-icon">⏳</span><code>app/routers/solicitudes.py</code><span class="ac-note">Se completa en Semana 5</span></div>
+                <div class="ac-file"><span class="ac-icon">⏳</span><code>app/auth.py</code><span class="ac-note">Se crea en Semana 4</span></div>
+                <div class="ac-file"><span class="ac-icon">⏳</span><code>app/dependencies.py</code><span class="ac-note">Se crea en Semana 4</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header"><span class="step-letter">C</span><span class="step-title">Arrancar uvicorn para crear las tablas automáticamente</span></div>
+            <div class="info-box warn">
+              <div class="ib-title">⚠ Las tablas no existen hasta que uvicorn arranque por primera vez</div>
+              <div class="ib-text">El INSERT del paso D solo funciona después de este paso. SQLAlchemy crea las tablas físicamente en PostgreSQL cuando se ejecuta <code>create_all()</code> al iniciar la aplicación. Sin arrancar uvicorn primero, pgAdmin no tiene dónde insertar los datos.</div>
+            </div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">powershell · arrancar uvicorn</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code">python -m uvicorn app.main:app --reload --port 8001
+
+# Señales de éxito en la terminal:
+# INFO: Uvicorn running on http://127.0.0.1:8001
+# INFO: Application startup complete.
+
+# Si aparece este error, falta "from app import models" en main.py:
+# sqlalchemy.exc.ProgrammingError: no existe la relación «servicios»</code></pre>
+            </div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · app/main.py — verificar que tiene esta línea</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>from fastapi import FastAPI
+from app.database import engine, Base
+from app import models                   # ← OBLIGATORIO: sin esto no se crean las tablas
+
+app = FastAPI(title="API Servicios Ciudadanos", version="1.0.0")
+
+@app.on_event("startup")
+def startup():
+    Base.metadata.create_all(bind=engine)  # ← Crea las tablas en PostgreSQL
+
+@app.get("/")
+def raiz():
+    return {"mensaje": "API funcionando", "docs": "/docs"}</code></pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header"><span class="step-letter">D</span><span class="step-title">Verificar tablas en pgAdmin — ANTES del INSERT</span></div>
+            <div class="info-box info">
+              <div class="ib-title">💡 Confirmar que las tablas existen antes de insertar datos</div>
+              <div class="ib-text">Abrir pgAdmin → base de datos <code>servicios_ciudadanos</code> → Schemas → public → Tables. Deben aparecer: <strong>ciudadanos</strong>, <strong>servicios</strong>, <strong>solicitudes</strong>. Si no aparecen, revisar el paso C.</div>
+            </div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">sql · verificar tablas en pgAdmin Query Tool</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>-- Ejecutar en pgAdmin para confirmar que las tablas existen
+SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'public'
+ORDER BY table_name;
+
+-- Resultado esperado:
+-- ciudadanos
+-- servicios
+-- solicitudes</code></pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header"><span class="step-letter">E</span><span class="step-title">Insertar datos de prueba — solo después de verificar las tablas</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">sql · pgAdmin Query Tool</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>INSERT INTO servicios (nombre, descripcion, categoria, tiempo_respuesta_dias, costo, activo)
+VALUES
+  ('Certificado de residencia', 'Certifica lugar de residencia', 'Certificados', 3, 0, true),
+  ('Licencia de construcción',  'Permiso para construir',        'Licencias', 15, 150000, true),
+  ('Registro civil',            'Registro de nacimiento',        'Registros', 5, 0, true),
+  ('Subsidio de vivienda',      'Apoyo económico para vivienda', 'Subsidios', 30, 0, true);
+
+-- Verificar que quedaron:
+SELECT * FROM servicios;</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="entregable-box">
+          <div class="ent-title">✅ Entregables Semana 2</div>
+          <ul>
+            <li>Captura de la terminal con uvicorn corriendo sin errores en puerto 8001</li>
+            <li>Captura de pgAdmin con las 3 tablas creadas (ciudadanos, servicios, solicitudes)</li>
+            <li>Captura del SELECT mostrando los 4 servicios insertados</li>
+            <li>Captura de <code>http://127.0.0.1:8001/docs</code> con el endpoint GET / visible</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SEMANA 3 ══════════════════════════════════════════════ -->
+  <section class="week-section" id="sem3">
+    <div class="week-header both">
+      <div class="wh-left">
+        <div class="week-num">Semana 3</div>
+        <div class="week-title">CRUD Completo · Frontend 1: Lista de Servicios</div>
+        <div class="week-sub">Módulo 3 · Backend 8h + Frontend 2h</div>
+      </div>
+      <div class="week-tags"><span class="tag-be">Backend</span><span class="tag-fe">Frontend 1</span></div>
+    </div>
+    <div class="week-body">
+      <div class="tab-bar" data-week="3">
+        <button class="tab-btn active" data-tab="be">⬛ Backend — CRUD</button>
+        <button class="tab-btn" data-tab="fe">🟩 Frontend 1 — Lista de servicios</button>
+      </div>
+
+      <!-- TAB BACKEND S3 -->
+      <div class="tab-content active" id="tab-3-be">
+        <div class="objetivo-box"><strong>Resultado:</strong> CRUD completo de Servicios y Ciudadanos con borrado lógico, validaciones de unicidad y manejador global de errores.</div>
+        <div class="steps-wrap">
+          <div class="step">
+            <div class="step-header"><span class="step-letter">A</span><span class="step-title">Schemas Pydantic — Servicio</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · app/schemas.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>from pydantic import BaseModel
+from typing import Optional
+
+class ServicioBase(BaseModel):
+    nombre:               str
+    descripcion:          Optional[str]  = None
+    categoria:            str
+    tiempo_respuesta_dias: int           = 5
+    costo:                float          = 0.0
+    requiere_cita:        Optional[bool] = None  # Optional para que PATCH no falle
+
+class ServicioCreate(ServicioBase): pass
+
+class ServicioUpdate(BaseModel):
+    nombre:               Optional[str]  = None
+    descripcion:          Optional[str]  = None
+    categoria:            Optional[str]  = None
+    tiempo_respuesta_dias: Optional[int] = None
+    costo:                Optional[float]= None
+    requiere_cita:        Optional[bool] = None
+    activo:               Optional[bool] = None
+
+class ServicioResponse(ServicioBase):
+    id: int; activo: bool
+    model_config = {"from_attributes": True}</code></pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header"><span class="step-letter">B</span><span class="step-title">CRUD completo — routers/servicios.py</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · app/routers/servicios.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>from fastapi import APIRouter, HTTPException, Depends, status
+from sqlalchemy.orm import Session
+from app.database import get_db
+from app.models import Servicio
+from app.schemas import ServicioCreate, ServicioUpdate, ServicioResponse
+from typing import List
+
+router = APIRouter(prefix="/servicios", tags=["Servicios"])
+
+@router.post("/", response_model=ServicioResponse, status_code=201)
+def crear_servicio(datos: ServicioCreate, db: Session = Depends(get_db)):
+    s = Servicio(**datos.model_dump())
+    db.add(s); db.commit(); db.refresh(s); return s
+
+@router.get("/", response_model=List[ServicioResponse])
+def listar_servicios(skip: int = 0, limit: int = 20, db: Session = Depends(get_db)):
+    return db.query(Servicio).filter(Servicio.activo==True).offset(skip).limit(limit).all()
+
+@router.get("/{sid}", response_model=ServicioResponse)
+def obtener_servicio(sid: int, db: Session = Depends(get_db)):
+    s = db.query(Servicio).filter(Servicio.id==sid).first()
+    if not s: raise HTTPException(404, "Servicio no encontrado")
+    return s
+
+@router.put("/{sid}", response_model=ServicioResponse)
+def actualizar_servicio(sid: int, datos: ServicioCreate, db: Session = Depends(get_db)):
+    s = db.query(Servicio).filter(Servicio.id==sid).first()
+    if not s: raise HTTPException(404, "Servicio no encontrado")
+    for k,v in datos.model_dump().items(): setattr(s, k, v)
+    db.commit(); db.refresh(s); return s
+
+@router.patch("/{sid}", response_model=ServicioResponse)
+def actualizar_parcial(sid: int, datos: ServicioUpdate, db: Session = Depends(get_db)):
+    s = db.query(Servicio).filter(Servicio.id==sid).first()
+    if not s: raise HTTPException(404, "Servicio no encontrado")
+    for k,v in datos.model_dump(exclude_unset=True).items(): setattr(s, k, v)
+    db.commit(); db.refresh(s); return s
+
+@router.delete("/{sid}", status_code=204)
+def eliminar_servicio(sid: int, db: Session = Depends(get_db)):
+    s = db.query(Servicio).filter(Servicio.id==sid).first()
+    if not s: raise HTTPException(404, "Servicio no encontrado")
+    s.activo = False; db.commit()  # borrado lógico</code></pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header"><span class="step-letter">C</span><span class="step-title">Configurar CORS en main.py</span></div>
+            <div class="info-box info"><div class="ib-title">💡 CORS — por qué el navegador bloquea tu frontend</div><div class="ib-text">Cuando el frontend (puerto 5500) intenta consumir la API (puerto 8000), el navegador bloquea la petición por seguridad. CORS le dice a FastAPI que permita esas peticiones.</div></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · app/main.py — agregar CORS</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code">from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],        # En producción: solo tu dominio
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="entregable-box">
+          <div class="ent-title">✅ Entregables Backend Semana 3</div>
+          <ul>
+            <li>POST /servicios/ con respuesta 201</li>
+            <li>PATCH /servicios/{id} modificando solo el costo</li>
+            <li>DELETE /servicios/{id} y verificar que no aparece en GET /</li>
+            <li>Error 409 al intentar correo o documento duplicado</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TAB FRONTEND S3 -->
+      <div class="tab-content" id="tab-3-fe">
+        <div class="fe-intro">
+          <div class="fe-icon">🟩</div>
+          <div>
+            <div class="fe-title">Frontend 1 — Lista de servicios disponibles</div>
+            <div class="fe-desc">Primer contacto con el frontend: consumir <code>GET /servicios/</code> y mostrar los datos en tarjetas HTML. Se introduce <code>fetch()</code>, CORS y Tailwind CDN.</div>
+          </div>
+        </div>
+
+        <div class="fe-concepts">
+          <div class="fc-title">Conceptos nuevos de JavaScript esta semana</div>
+          <div class="fc-grid">
+            <div class="fc-card"><div class="fc-term">fetch()</div><div class="fc-def">Función nativa para hacer peticiones HTTP desde el navegador</div></div>
+            <div class="fc-card"><div class="fc-term">async/await</div><div class="fc-def">Sintaxis moderna para manejar promesas de forma legible</div></div>
+            <div class="fc-card"><div class="fc-term">CORS</div><div class="fc-def">Por qué el navegador bloquea peticiones a otros puertos y cómo resolverlo</div></div>
+            <div class="fc-card"><div class="fc-term">innerHTML</div><div class="fc-def">Renderizar HTML dinámico en el DOM con los datos de la API</div></div>
+          </div>
+        </div>
+
+        <div class="steps-wrap">
+          <div class="step fe-step">
+            <div class="step-header"><span class="step-letter fe-letter">1</span><span class="step-title">Archivo frontend/index.html completo</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">html · frontend/index.html</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Servicios Ciudadanos&lt;/title&gt;
+  &lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body class="bg-gray-50 min-h-screen"&gt;
+
+  &lt;!-- ENCABEZADO --&gt;
+  &lt;header class="bg-blue-800 text-white p-4 shadow"&gt;
+    &lt;h1 class="text-2xl font-bold"&gt;🏛️ Servicios Ciudadanos&lt;/h1&gt;
+    &lt;p class="text-blue-200 text-sm"&gt;Sistema de trámites municipales&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;main class="max-w-5xl mx-auto p-6"&gt;
+
+    &lt;!-- ESTADO DE CONEXIÓN --&gt;
+    &lt;div id="estado" class="mb-4 p-3 rounded text-sm"&gt;
+      Conectando con la API...
+    &lt;/div&gt;
+
+    &lt;!-- LISTA DE SERVICIOS --&gt;
+    &lt;h2 class="text-xl font-semibold text-gray-700 mb-4"&gt;
+      Servicios disponibles
+    &lt;/h2&gt;
+    &lt;div id="lista-servicios"
+         class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"&gt;
+      &lt;!-- Las tarjetas se insertan aquí con JavaScript --&gt;
+    &lt;/div&gt;
+
+  &lt;/main&gt;
+
+  &lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="step fe-step">
+            <div class="step-header"><span class="step-letter fe-letter">2</span><span class="step-title">frontend/app.js — fetch y renderizado</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">javascript · frontend/app.js</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>// URL de la API — cambiar cuando se despliegue en Railway
+const API_URL = "http://localhost:8000";
+
+// ── MOSTRAR ESTADO DE CONEXIÓN ─────────────────────────────
+function mostrarEstado(mensaje, tipo) {
+  const el = document.getElementById("estado");
+  el.textContent = mensaje;
+  el.className = `mb-4 p-3 rounded text-sm ${
+    tipo === "ok"    ? "bg-green-100 text-green-800" :
+    tipo === "error" ? "bg-red-100 text-red-800"     :
+                       "bg-yellow-100 text-yellow-800"
+  }`;
+}
+
+// ── CREAR TARJETA HTML PARA UN SERVICIO ────────────────────
+function crearTarjeta(servicio) {
+  return `
+    &lt;div class="bg-white rounded-lg shadow p-5 border border-gray-100
+                hover:shadow-md transition-shadow"&gt;
+      &lt;div class="flex items-start justify-between mb-2"&gt;
+        &lt;h3 class="font-semibold text-gray-800"&gt;${servicio.nombre}&lt;/h3&gt;
+        &lt;span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full"&gt;
+          ${servicio.categoria}
+        &lt;/span&gt;
+      &lt;/div&gt;
+      &lt;p class="text-sm text-gray-500 mb-3"&gt;
+        ${servicio.descripcion || "Sin descripción"}
+      &lt;/p&gt;
+      &lt;div class="flex items-center justify-between text-sm"&gt;
+        &lt;span class="text-gray-600"&gt;
+          ⏱ ${servicio.tiempo_respuesta_dias} días
+        &lt;/span&gt;
+        &lt;span class="font-semibold ${
+          servicio.costo === 0 ? "text-green-600" : "text-orange-600"
+        }"&gt;
+          ${servicio.costo === 0
+            ? "Gratuito"
+            : "$ " + servicio.costo.toLocaleString("es-CO")}
+        &lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  `;
+}
+
+// ── CARGAR SERVICIOS DESDE LA API ──────────────────────────
+async function cargarServicios() {
+  mostrarEstado("Cargando servicios...", "info");
+
+  try {
+    // Petición GET a la API
+    const respuesta = await fetch(`${API_URL}/servicios/`);
+
+    if (!respuesta.ok) {
+      throw new Error(`Error ${respuesta.status}: ${respuesta.statusText}`);
+    }
+
+    // Convertir respuesta a JSON
+    const servicios = await respuesta.json();
+
+    // Renderizar las tarjetas en el DOM
+    const contenedor = document.getElementById("lista-servicios");
+    if (servicios.length === 0) {
+      contenedor.innerHTML = "&lt;p class='text-gray-500'&gt;No hay servicios disponibles.&lt;/p&gt;";
+    } else {
+      contenedor.innerHTML = servicios.map(crearTarjeta).join("");
+    }
+
+    mostrarEstado(
+      `✓ Conectado · ${servicios.length} servicio(s) cargado(s)`,
+      "ok"
+    );
+
+  } catch (error) {
+    mostrarEstado(
+      `✗ Error: ${error.message} — ¿Está corriendo uvicorn?`,
+      "error"
+    );
+    console.error("Error al cargar servicios:", error);
+  }
+}
+
+// Cargar al iniciar la página
+cargarServicios();</code></pre>
+            </div>
+          </div>
+
+          <div class="step fe-step">
+            <div class="step-header"><span class="step-letter fe-letter">3</span><span class="step-title">Cómo abrir el frontend</span></div>
+            <div class="info-box info"><div class="ib-title">💡 Usar Live Server en VS Code</div><div class="ib-text">Instalar la extensión <strong>Live Server</strong> en VS Code. Clic derecho sobre <code>index.html</code> → "Open with Live Server". Se abre en <code>http://127.0.0.1:5500</code> y se recarga automáticamente al guardar cambios.</div></div>
+            <div class="info-box warn"><div class="ib-title">⚠ Si aparece error de CORS</div><div class="ib-text">Verificar que el middleware CORS está configurado en <code>main.py</code> con <code>allow_origins=["*"]</code> y que uvicorn está corriendo.</div></div>
+          </div>
+        </div>
+
+        <div class="entregable-box fe-entregable">
+          <div class="ent-title">✅ Entregables Frontend Semana 1</div>
+          <ul>
+            <li>Captura del frontend mostrando las tarjetas de servicios desde la BD real</li>
+            <li>Captura del indicador verde "Conectado" con el número de servicios</li>
+            <li>Captura del error de CORS antes de configurarlo (para documentar el concepto)</li>
+          </ul>
+        </div>
+      </div><!-- /tab-3-fe -->
+    </div>
+  </section>
+
+  <!-- ══ SEMANA 4 ══════════════════════════════════════════════ -->
+  <section class="week-section" id="sem4">
+    <div class="week-header both">
+      <div class="wh-left">
+        <div class="week-num">Semana 4</div>
+        <div class="week-title">Autenticación JWT · Frontend 2: Login y Registro</div>
+        <div class="week-sub">Módulo 4 · Backend 8h + Frontend 2h</div>
+      </div>
+      <div class="week-tags"><span class="tag-be">Backend</span><span class="tag-fe">Frontend 2</span></div>
+    </div>
+    <div class="week-body">
+      <div class="tab-bar" data-week="4">
+        <button class="tab-btn active" data-tab="be">⬛ Backend — JWT</button>
+        <button class="tab-btn" data-tab="fe">🟩 Frontend 2 — Login y registro</button>
+      </div>
+
+      <!-- TAB BACKEND S4 -->
+      <div class="tab-content active" id="tab-4-be">
+        <div class="objetivo-box"><strong>Resultado:</strong> Registro con bcrypt, login con JWT, endpoint <code>/ciudadanos/me</code> protegido.</div>
+        <div class="steps-wrap">
+          <div class="step">
+            <div class="step-header"><span class="step-letter">A</span><span class="step-title">app/auth.py — Hash y tokens</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · app/auth.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>from passlib.context import CryptContext
+from jose import JWTError, jwt
+from datetime import datetime, timedelta, timezone
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+SECRET_KEY = os.getenv("SECRET_KEY")
+ALGORITHM  = os.getenv("ALGORITHM", "HS256")
+EXPIRE_MIN = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30"))
+
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+def hashear_contrasena(c: str) -> str:   return pwd_context.hash(c)
+def verificar_contrasena(p: str, h: str) -> bool: return pwd_context.verify(p, h)
+
+def crear_token(data: dict) -> str:
+    payload = data.copy()
+    payload.update({"exp": datetime.now(timezone.utc) + timedelta(minutes=EXPIRE_MIN)})
+    return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
+
+def verificar_token(token: str):
+    try:    return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+    except: return None</code></pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header"><span class="step-letter">B</span><span class="step-title">routers/auth.py — Registro y Login</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · app/routers/auth.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>from fastapi import APIRouter, HTTPException, Depends
+from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from sqlalchemy.orm import Session
+from app.database import get_db
+from app.models import Ciudadano
+from app.schemas import CiudadanoCreate, CiudadanoResponse
+from app.auth import hashear_contrasena, verificar_contrasena, crear_token
+
+router = APIRouter(prefix="/auth", tags=["Autenticación"])
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
+
+@router.post("/registro", response_model=CiudadanoResponse, status_code=201)
+def registrar(datos: CiudadanoCreate, db: Session = Depends(get_db)):
+    if db.query(Ciudadano).filter(Ciudadano.correo == datos.correo).first():
+        raise HTTPException(409, "El correo ya está registrado")
+    c = Ciudadano(
+        nombre=datos.nombre, apellido=datos.apellido,
+        numero_documento=datos.numero_documento,
+        correo=datos.correo, municipio=datos.municipio,
+        contrasena_hash=hashear_contrasena(datos.contrasena)
+    )
+    db.add(c); db.commit(); db.refresh(c); return c
+
+@router.post("/login")
+def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+    c = db.query(Ciudadano).filter(Ciudadano.correo == form.username).first()
+    if not c or not verificar_contrasena(form.password, c.contrasena_hash):
+        raise HTTPException(401, "Credenciales incorrectas")
+    token = crear_token({"sub": str(c.id), "correo": c.correo, "rol": "ciudadano"})
+    return {"access_token": token, "token_type": "bearer"}</code></pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header"><span class="step-letter">C</span><span class="step-title">dependencies.py + endpoint /me</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · app/dependencies.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>from fastapi import Depends, HTTPException
+from fastapi.security import OAuth2PasswordBearer
+from sqlalchemy.orm import Session
+from app.database import get_db
+from app.models import Ciudadano
+from app.auth import verificar_token
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
+
+def get_current_user(token: str = Depends(oauth2_scheme),
+                     db: Session = Depends(get_db)) -> Ciudadano:
+    payload = verificar_token(token)
+    if not payload: raise HTTPException(401, "Token inválido o expirado")
+    c = db.query(Ciudadano).filter(Ciudadano.id == int(payload["sub"])).first()
+    if not c or not c.activo: raise HTTPException(401, "Usuario no encontrado")
+    return c
+
+# En routers/ciudadanos.py agregar:
+# @router.get("/me", response_model=CiudadanoResponse)
+# def mi_perfil(u = Depends(get_current_user)):
+#     return u</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="entregable-box">
+          <div class="ent-title">✅ Entregables Backend Semana 4</div>
+          <ul>
+            <li>Flujo en Swagger: registro → login → token → /ciudadanos/me</li>
+            <li>Contraseña hasheada visible en pgAdmin (hash bcrypt)</li>
+            <li>401 sin token, 200 con token en /ciudadanos/me</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TAB FRONTEND S4 -->
+      <div class="tab-content" id="tab-4-fe">
+        <div class="fe-intro">
+          <div class="fe-icon">🟩</div>
+          <div>
+            <div class="fe-title">Frontend 2 — Formularios de Login y Registro</div>
+            <div class="fe-desc">Agregar al frontend la pantalla de login y registro. Guardar el token JWT en <code>localStorage</code> y mostrar contenido diferente según si el usuario está autenticado.</div>
+          </div>
+        </div>
+
+        <div class="fe-concepts">
+          <div class="fc-title">Conceptos nuevos de JavaScript esta semana</div>
+          <div class="fc-grid">
+            <div class="fc-card"><div class="fc-term">localStorage</div><div class="fc-def">Almacenamiento del token JWT en el navegador entre recargas</div></div>
+            <div class="fc-card"><div class="fc-term">POST con fetch</div><div class="fc-def">Enviar JSON al backend con método POST y Content-Type correcto</div></div>
+            <div class="fc-card"><div class="fc-term">Authorization header</div><div class="fc-def">Agregar Bearer token en cada petición a endpoints protegidos</div></div>
+            <div class="fc-card"><div class="fc-term">Mostrar/ocultar</div><div class="fc-def">Cambiar visibilidad de secciones según estado de autenticación</div></div>
+          </div>
+        </div>
+
+        <div class="steps-wrap">
+          <div class="step fe-step">
+            <div class="step-header"><span class="step-letter fe-letter">1</span><span class="step-title">Agregar a index.html — sección de auth</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">html · sección a agregar en index.html</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>&lt;!-- Dentro de &lt;main&gt;, ANTES de la lista de servicios --&gt;
+
+&lt;!-- BARRA DE USUARIO --&gt;
+&lt;div id="barra-usuario" class="hidden flex items-center justify-between
+     bg-blue-50 border border-blue-200 rounded p-3 mb-4"&gt;
+  &lt;span id="nombre-usuario" class="text-blue-800 font-medium"&gt;&lt;/span&gt;
+  &lt;button onclick="cerrarSesion()"
+          class="text-sm text-red-600 hover:underline"&gt;Cerrar sesión&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- FORMULARIO DE LOGIN --&gt;
+&lt;div id="seccion-login" class="bg-white rounded-lg shadow p-6 mb-6 max-w-md"&gt;
+  &lt;h2 class="text-lg font-semibold text-gray-700 mb-4"&gt;Iniciar sesión&lt;/h2&gt;
+  &lt;input id="login-correo" type="email" placeholder="Correo electrónico"
+         class="w-full border rounded p-2 mb-3 text-sm"&gt;
+  &lt;input id="login-pass" type="password" placeholder="Contraseña"
+         class="w-full border rounded p-2 mb-3 text-sm"&gt;
+  &lt;div id="login-error" class="text-red-600 text-sm mb-2 hidden"&gt;&lt;/div&gt;
+  &lt;button onclick="iniciarSesion()"
+          class="w-full bg-blue-700 text-white py-2 rounded hover:bg-blue-800 text-sm"&gt;
+    Entrar
+  &lt;/button&gt;
+  &lt;p class="text-sm text-center mt-3 text-gray-500"&gt;
+    ¿No tienes cuenta?
+    &lt;a onclick="mostrarRegistro()" class="text-blue-600 cursor-pointer hover:underline"&gt;
+      Regístrate
+    &lt;/a&gt;
+  &lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- FORMULARIO DE REGISTRO (oculto por defecto) --&gt;
+&lt;div id="seccion-registro" class="hidden bg-white rounded-lg shadow p-6 mb-6 max-w-md"&gt;
+  &lt;h2 class="text-lg font-semibold text-gray-700 mb-4"&gt;Crear cuenta&lt;/h2&gt;
+  &lt;input id="reg-nombre"    type="text"     placeholder="Nombre"       class="w-full border rounded p-2 mb-2 text-sm"&gt;
+  &lt;input id="reg-apellido"  type="text"     placeholder="Apellido"     class="w-full border rounded p-2 mb-2 text-sm"&gt;
+  &lt;input id="reg-doc"       type="text"     placeholder="N° Documento" class="w-full border rounded p-2 mb-2 text-sm"&gt;
+  &lt;input id="reg-municipio" type="text"     placeholder="Municipio"    class="w-full border rounded p-2 mb-2 text-sm"&gt;
+  &lt;input id="reg-correo"    type="email"    placeholder="Correo"       class="w-full border rounded p-2 mb-2 text-sm"&gt;
+  &lt;input id="reg-pass"      type="password" placeholder="Contraseña"   class="w-full border rounded p-2 mb-3 text-sm"&gt;
+  &lt;div id="reg-error" class="text-red-600 text-sm mb-2 hidden"&gt;&lt;/div&gt;
+  &lt;div id="reg-ok"    class="text-green-600 text-sm mb-2 hidden"&gt;&lt;/div&gt;
+  &lt;button onclick="registrarse()"
+          class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 text-sm"&gt;
+    Crear cuenta
+  &lt;/button&gt;
+  &lt;p class="text-sm text-center mt-3 text-gray-500"&gt;
+    ¿Ya tienes cuenta?
+    &lt;a onclick="mostrarLogin()" class="text-blue-600 cursor-pointer hover:underline"&gt;
+      Inicia sesión
+    &lt;/a&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="step fe-step">
+            <div class="step-header"><span class="step-letter fe-letter">2</span><span class="step-title">Agregar a app.js — funciones de auth</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">javascript · agregar al final de frontend/app.js</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code">// ── HELPERS DE AUTENTICACIÓN ──────────────────────────────
+function getToken() { return localStorage.getItem("token"); }
+function setToken(t) { localStorage.setItem("token", t); }
+function borrarToken() { localStorage.removeItem("token"); }
+
+// Headers con token para peticiones protegidas
+function headersAuth() {
+  return {
+    "Content-Type": "application/json",
+    "Authorization": `Bearer ${getToken()}`
+  };
+}
+
+// ── MOSTRAR / OCULTAR SECCIONES ───────────────────────────
+function mostrarRegistro() {
+  document.getElementById("seccion-login").classList.add("hidden");
+  document.getElementById("seccion-registro").classList.remove("hidden");
+}
+function mostrarLogin() {
+  document.getElementById("seccion-registro").classList.add("hidden");
+  document.getElementById("seccion-login").classList.remove("hidden");
+}
+
+// ── ESTADO: autenticado o no ──────────────────────────────
+function actualizarEstadoAuth() {
+  const token = getToken();
+  const barraUsuario  = document.getElementById("barra-usuario");
+  const seccionLogin  = document.getElementById("seccion-login");
+
+  if (token) {
+    // Ocultar formularios, mostrar barra de usuario
+    barraUsuario.classList.remove("hidden");
+    seccionLogin.classList.add("hidden");
+    document.getElementById("seccion-registro").classList.add("hidden");
+    cargarMiPerfil();
+  } else {
+    barraUsuario.classList.add("hidden");
+    seccionLogin.classList.remove("hidden");
+  }
+}
+
+// ── CARGAR PERFIL DEL USUARIO AUTENTICADO ─────────────────
+async function cargarMiPerfil() {
+  try {
+    const r = await fetch(`${API_URL}/ciudadanos/me`, { headers: headersAuth() });
+    if (r.ok) {
+      const u = await r.json();
+      document.getElementById("nombre-usuario").textContent =
+        `👤 ${u.nombre} ${u.apellido} — ${u.municipio}`;
+    }
+  } catch(e) { console.error(e); }
+}
+
+// ── LOGIN ─────────────────────────────────────────────────
+async function iniciarSesion() {
+  const correo = document.getElementById("login-correo").value;
+  const pass   = document.getElementById("login-pass").value;
+  const errEl  = document.getElementById("login-error");
+  errEl.classList.add("hidden");
+
+  // El endpoint login usa form-data, no JSON
+  const body = new URLSearchParams({ username: correo, password: pass });
+  try {
+    const r = await fetch(`${API_URL}/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: body
+    });
+    if (!r.ok) {
+      const err = await r.json();
+      errEl.textContent = err.detail || "Credenciales incorrectas";
+      errEl.classList.remove("hidden"); return;
+    }
+    const data = await r.json();
+    setToken(data.access_token);
+    actualizarEstadoAuth();
+    cargarServicios();
+  } catch(e) {
+    errEl.textContent = "Error de conexión con la API";
+    errEl.classList.remove("hidden");
+  }
+}
+
+// ── REGISTRO ──────────────────────────────────────────────
+async function registrarse() {
+  const errEl = document.getElementById("reg-error");
+  const okEl  = document.getElementById("reg-ok");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+
+  const datos = {
+    nombre:           document.getElementById("reg-nombre").value,
+    apellido:         document.getElementById("reg-apellido").value,
+    numero_documento: document.getElementById("reg-doc").value,
+    municipio:        document.getElementById("reg-municipio").value,
+    correo:           document.getElementById("reg-correo").value,
+    contrasena:       document.getElementById("reg-pass").value
+  };
+
+  try {
+    const r = await fetch(`${API_URL}/auth/registro`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(datos)
+    });
+    if (!r.ok) {
+      const err = await r.json();
+      errEl.textContent = err.detail || "Error al registrar";
+      errEl.classList.remove("hidden"); return;
+    }
+    okEl.textContent = "✓ Cuenta creada. Ya puedes iniciar sesión.";
+    okEl.classList.remove("hidden");
+    setTimeout(mostrarLogin, 1500);
+  } catch(e) {
+    errEl.textContent = "Error de conexión";
+    errEl.classList.remove("hidden");
+  }
+}
+
+// ── CERRAR SESIÓN ─────────────────────────────────────────
+function cerrarSesion() {
+  borrarToken();
+  actualizarEstadoAuth();
+  document.getElementById("nombre-usuario").textContent = "";
+}
+
+// Verificar estado al cargar la página
+actualizarEstadoAuth();</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="entregable-box fe-entregable">
+          <div class="ent-title">✅ Entregables Frontend Semana 2</div>
+          <ul>
+            <li>Captura del formulario de registro con cuenta creada exitosamente</li>
+            <li>Captura después del login mostrando el nombre del usuario en la barra</li>
+            <li>Captura de localStorage en DevTools mostrando el token guardado</li>
+            <li>Captura del botón de logout borrando el token y volviendo al formulario</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SEMANA 5 ══════════════════════════════════════════════ -->
+  <section class="week-section" id="sem5">
+    <div class="week-header both">
+      <div class="wh-left">
+        <div class="week-num">Semana 5</div>
+        <div class="week-title">Relaciones y Solicitudes · Frontend 3: Crear y Ver Solicitudes</div>
+        <div class="week-sub">Módulo 5 · Backend 8h + Frontend 2h</div>
+      </div>
+      <div class="week-tags"><span class="tag-be">Backend</span><span class="tag-fe">Frontend 3</span></div>
+    </div>
+    <div class="week-body">
+      <div class="tab-bar" data-week="5">
+        <button class="tab-btn active" data-tab="be">⬛ Backend — Relaciones</button>
+        <button class="tab-btn" data-tab="fe">🟩 Frontend 3 — Solicitudes</button>
+      </div>
+
+      <div class="tab-content active" id="tab-5-be">
+        <div class="objetivo-box"><strong>Resultado:</strong> CRUD de solicitudes con relaciones anidadas, validación de duplicados y cambio de estado.</div>
+        <div class="steps-wrap">
+          <div class="step">
+            <div class="step-header"><span class="step-letter">A</span><span class="step-title">Schemas anidados y routers/solicitudes.py</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · schemas + solicitudes.py completo</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code># ── SCHEMAS (agregar a schemas.py) ─────────────────────────
+class SolicitudCreate(BaseModel):
+    id_servicio: int; observaciones: Optional[str] = None
+
+class CiudadanoSimple(BaseModel):
+    id: int; nombre: str; apellido: str; correo: str
+    model_config = {"from_attributes": True}
+
+class ServicioSimple(BaseModel):
+    id: int; nombre: str; categoria: str
+    model_config = {"from_attributes": True}
+
+class SolicitudResponse(BaseModel):
+    id: int; id_ciudadano: int; id_servicio: int
+    fecha_solicitud: datetime; estado: str
+    observaciones: Optional[str]
+    model_config = {"from_attributes": True}
+
+class SolicitudDetalle(SolicitudResponse):
+    ciudadano: CiudadanoSimple
+    servicio:  ServicioSimple
+
+# ── ROUTER (app/routers/solicitudes.py) ─────────────────────
+from fastapi import APIRouter, HTTPException, Depends, status
+from sqlalchemy.orm import Session, joinedload
+from app.database import get_db
+from app.models import Solicitud, Servicio, Ciudadano
+from app.schemas import SolicitudCreate, SolicitudDetalle, SolicitudResponse
+from app.dependencies import get_current_user
+from typing import List
+
+router = APIRouter(prefix="/solicitudes", tags=["Solicitudes"])
+
+@router.post("/", response_model=SolicitudResponse, status_code=201)
+def crear_solicitud(datos: SolicitudCreate,
+                    current_user = Depends(get_current_user),
+                    db: Session = Depends(get_db)):
+    s = db.query(Servicio).filter(Servicio.id==datos.id_servicio, Servicio.activo==True).first()
+    if not s: raise HTTPException(404, "Servicio no encontrado")
+    dup = db.query(Solicitud).filter(
+        Solicitud.id_ciudadano==current_user.id,
+        Solicitud.id_servicio==datos.id_servicio,
+        Solicitud.estado.in_(["pendiente","en_proceso"])
+    ).first()
+    if dup: raise HTTPException(409, "Ya tienes una solicitud activa para este servicio")
+    sol = Solicitud(id_ciudadano=current_user.id, **datos.model_dump())
+    db.add(sol); db.commit(); db.refresh(sol); return sol
+
+@router.get("/mis-solicitudes", response_model=List[SolicitudDetalle])
+def mis_solicitudes(current_user=Depends(get_current_user), db: Session=Depends(get_db)):
+    return db.query(Solicitud).options(joinedload(Solicitud.servicio)).filter(
+        Solicitud.id_ciudadano==current_user.id).all()
+
+@router.get("/", response_model=List[SolicitudDetalle])
+def listar_solicitudes(skip:int=0, limit:int=20, db: Session=Depends(get_db)):
+    return db.query(Solicitud).options(
+        joinedload(Solicitud.ciudadano), joinedload(Solicitud.servicio)
+    ).offset(skip).limit(limit).all()
+
+@router.patch("/{sid}/estado", response_model=SolicitudResponse)
+def cambiar_estado(sid: int, estado: str, db: Session=Depends(get_db)):
+    estados = ["pendiente","en_proceso","completado","rechazado"]
+    if estado not in estados: raise HTTPException(400, f"Opciones: {estados}")
+    sol = db.query(Solicitud).filter(Solicitud.id==sid).first()
+    if not sol: raise HTTPException(404, "No encontrada")
+    sol.estado = estado; db.commit(); db.refresh(sol); return sol</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="entregable-box">
+          <div class="ent-title">✅ Entregables Backend Semana 5</div>
+          <ul>
+            <li>POST /solicitudes/ con respuesta 201 y datos del servicio anidados</li>
+            <li>Error 409 al intentar duplicar solicitud activa</li>
+            <li>GET /solicitudes/mis-solicitudes con datos del servicio incluidos</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-5-fe">
+        <div class="fe-intro">
+          <div class="fe-icon">🟩</div>
+          <div>
+            <div class="fe-title">Frontend 3 — Crear solicitudes y ver el historial</div>
+            <div class="fe-desc">Agregar al frontend un dropdown con los servicios disponibles para solicitar, y una tabla con las solicitudes del usuario autenticado.</div>
+          </div>
+        </div>
+        <div class="fe-concepts">
+          <div class="fc-title">Conceptos nuevos esta semana</div>
+          <div class="fc-grid">
+            <div class="fc-card"><div class="fc-term">select dinámico</div><div class="fc-def">Poblar un dropdown HTML con datos que vienen de la API</div></div>
+            <div class="fc-card"><div class="fc-term">Datos anidados</div><div class="fc-def">Acceder a propiedades anidadas del JSON: <code>sol.servicio.nombre</code></div></div>
+            <div class="fc-card"><div class="fc-term">Colores por estado</div><div class="fc-def">Mostrar badge de color diferente según el valor del campo estado</div></div>
+            <div class="fc-card"><div class="fc-term">Error 409</div><div class="fc-def">Manejar el error de solicitud duplicada con mensaje al usuario</div></div>
+          </div>
+        </div>
+        <div class="steps-wrap">
+          <div class="step fe-step">
+            <div class="step-header"><span class="step-letter fe-letter">1</span><span class="step-title">HTML — sección solicitudes</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">html · agregar en index.html</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>&lt;!-- Sección visible solo si hay token --&gt;
+&lt;div id="seccion-solicitudes" class="hidden mt-6"&gt;
+  &lt;h2 class="text-xl font-semibold text-gray-700 mb-4"&gt;Solicitar un servicio&lt;/h2&gt;
+  &lt;div class="bg-white rounded-lg shadow p-5 mb-6 max-w-md"&gt;
+    &lt;select id="sel-servicio"
+            class="w-full border rounded p-2 mb-3 text-sm text-gray-700"&gt;
+      &lt;option value=""&gt;-- Selecciona un servicio --&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;textarea id="obs-solicitud" placeholder="Observaciones (opcional)"
+              class="w-full border rounded p-2 mb-3 text-sm" rows="2"&gt;&lt;/textarea&gt;
+    &lt;div id="sol-error" class="text-red-600 text-sm mb-2 hidden"&gt;&lt;/div&gt;
+    &lt;div id="sol-ok"    class="text-green-600 text-sm mb-2 hidden"&gt;&lt;/div&gt;
+    &lt;button onclick="crearSolicitud()"
+            class="w-full bg-blue-700 text-white py-2 rounded hover:bg-blue-800 text-sm"&gt;
+      Enviar solicitud
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;h2 class="text-xl font-semibold text-gray-700 mb-4"&gt;Mis solicitudes&lt;/h2&gt;
+  &lt;div id="tabla-solicitudes" class="bg-white rounded-lg shadow overflow-hidden"&gt;
+    &lt;p class="p-4 text-gray-400 text-sm"&gt;Cargando...&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="step fe-step">
+            <div class="step-header"><span class="step-letter fe-letter">2</span><span class="step-title">JS — funciones de solicitudes</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">javascript · agregar al final de app.js</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>// ── POBLAR DROPDOWN CON SERVICIOS ─────────────────────────
+async function poblarDropdownServicios() {
+  const sel = document.getElementById("sel-servicio");
+  try {
+    const r = await fetch(`${API_URL}/servicios/`);
+    const servicios = await r.json();
+    servicios.forEach(s => {
+      const op = document.createElement("option");
+      op.value = s.id;
+      op.textContent = `${s.nombre} (${s.categoria})`;
+      sel.appendChild(op);
+    });
+  } catch(e) { console.error(e); }
+}
+
+// ── COLOR SEGÚN ESTADO ────────────────────────────────────
+function badgeEstado(estado) {
+  const colores = {
+    pendiente:   "bg-yellow-100 text-yellow-800",
+    en_proceso:  "bg-blue-100 text-blue-800",
+    completado:  "bg-green-100 text-green-800",
+    rechazado:   "bg-red-100 text-red-800"
+  };
+  const clase = colores[estado] || "bg-gray-100 text-gray-700";
+  return `&lt;span class="text-xs px-2 py-1 rounded-full ${clase}"&gt;${estado}&lt;/span&gt;`;
+}
+
+// ── CARGAR MIS SOLICITUDES ────────────────────────────────
+async function cargarMisSolicitudes() {
+  const contenedor = document.getElementById("tabla-solicitudes");
+  try {
+    const r = await fetch(`${API_URL}/solicitudes/mis-solicitudes`,
+      { headers: headersAuth() });
+    if (!r.ok) { contenedor.innerHTML = "&lt;p class='p-4 text-red-500'&gt;Error al cargar.&lt;/p&gt;"; return; }
+    const sols = await r.json();
+    if (sols.length === 0) {
+      contenedor.innerHTML = "&lt;p class='p-4 text-gray-400 text-sm'&gt;Aún no tienes solicitudes.&lt;/p&gt;";
+      return;
+    }
+    contenedor.innerHTML = `
+      &lt;table class="w-full text-sm"&gt;
+        &lt;thead class="bg-gray-50 text-gray-500 uppercase text-xs"&gt;
+          &lt;tr&gt;
+            &lt;th class="p-3 text-left"&gt;Servicio&lt;/th&gt;
+            &lt;th class="p-3 text-left"&gt;Categoría&lt;/th&gt;
+            &lt;th class="p-3 text-left"&gt;Fecha&lt;/th&gt;
+            &lt;th class="p-3 text-left"&gt;Estado&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody class="divide-y divide-gray-100"&gt;
+          ${sols.map(s =&gt; `
+            &lt;tr class="hover:bg-gray-50"&gt;
+              &lt;td class="p-3 font-medium"&gt;${s.servicio.nombre}&lt;/td&gt;
+              &lt;td class="p-3 text-gray-500"&gt;${s.servicio.categoria}&lt;/td&gt;
+              &lt;td class="p-3 text-gray-500"&gt;
+                ${new Date(s.fecha_solicitud).toLocaleDateString("es-CO")}
+              &lt;/td&gt;
+              &lt;td class="p-3"&gt;${badgeEstado(s.estado)}&lt;/td&gt;
+            &lt;/tr&gt;
+          `).join("")}
+        &lt;/tbody&gt;
+      &lt;/table&gt;`;
+  } catch(e) { contenedor.innerHTML = "&lt;p class='p-4 text-red-500'&gt;Error de conexión.&lt;/p&gt;"; }
+}
+
+// ── CREAR SOLICITUD ───────────────────────────────────────
+async function crearSolicitud() {
+  const errEl = document.getElementById("sol-error");
+  const okEl  = document.getElementById("sol-ok");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+
+  const id_servicio = document.getElementById("sel-servicio").value;
+  if (!id_servicio) { errEl.textContent = "Selecciona un servicio"; errEl.classList.remove("hidden"); return; }
+
+  const datos = {
+    id_servicio:   parseInt(id_servicio),
+    observaciones: document.getElementById("obs-solicitud").value || null
+  };
+
+  try {
+    const r = await fetch(`${API_URL}/solicitudes/`, {
+      method: "POST",
+      headers: headersAuth(),
+      body: JSON.stringify(datos)
+    });
+    if (r.status === 409) {
+      errEl.textContent = "Ya tienes una solicitud activa para este servicio";
+      errEl.classList.remove("hidden"); return;
+    }
+    if (!r.ok) {
+      const err = await r.json();
+      errEl.textContent = err.detail || "Error al crear solicitud";
+      errEl.classList.remove("hidden"); return;
+    }
+    okEl.textContent = "✓ Solicitud enviada correctamente";
+    okEl.classList.remove("hidden");
+    document.getElementById("obs-solicitud").value = "";
+    cargarMisSolicitudes();
+  } catch(e) {
+    errEl.textContent = "Error de conexión"; errEl.classList.remove("hidden");
+  }
+}
+
+// Actualizar actualizarEstadoAuth para mostrar/ocultar solicitudes
+const _actualizarEstadoAuthOriginal = actualizarEstadoAuth;
+actualizarEstadoAuth = function() {
+  _actualizarEstadoAuthOriginal();
+  const token = getToken();
+  const secSol = document.getElementById("seccion-solicitudes");
+  if (secSol) {
+    if (token) {
+      secSol.classList.remove("hidden");
+      poblarDropdownServicios();
+      cargarMisSolicitudes();
+    } else {
+      secSol.classList.add("hidden");
+    }
+  }
+};</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="entregable-box fe-entregable">
+          <div class="ent-title">✅ Entregables Frontend Semana 3</div>
+          <ul>
+            <li>Captura del dropdown con servicios cargados desde la BD</li>
+            <li>Captura de solicitud creada y apareciendo en la tabla de mis solicitudes</li>
+            <li>Captura del error 409 cuando se intenta solicitar el mismo servicio dos veces</li>
+            <li>Captura de los badges de color para cada estado</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SEMANA 6 ══════════════════════════════════════════════ -->
+  <section class="week-section" id="sem6">
+    <div class="week-header both">
+      <div class="wh-left">
+        <div class="week-num">Semana 6</div>
+        <div class="week-title">Filtros y Exportación · Frontend 4: Búsqueda y CSV</div>
+        <div class="week-sub">Módulo 6 · Backend 4h + Frontend 2h</div>
+      </div>
+      <div class="week-tags"><span class="tag-be">Backend</span><span class="tag-fe">Frontend 4</span></div>
+    </div>
+    <div class="week-body">
+      <div class="tab-bar" data-week="6">
+        <button class="tab-btn active" data-tab="be">⬛ Backend — Filtros y CSV</button>
+        <button class="tab-btn" data-tab="fe">🟩 Frontend 4 — Búsqueda y descarga</button>
+      </div>
+
+      <div class="tab-content active" id="tab-6-be">
+        <div class="objetivo-box"><strong>Resultado:</strong> Filtros dinámicos combinables, paginación con metadatos y exportación a CSV con descarga directa.</div>
+        <div class="steps-wrap">
+          <div class="step">
+            <div class="step-header"><span class="step-letter">A</span><span class="step-title">GET /solicitudes/buscar y /exportar/csv</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · agregar en routers/solicitudes.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>from sqlalchemy import or_
+from fastapi import Query
+import csv, io
+from fastapi.responses import StreamingResponse
+
+@router.get("/buscar")
+def buscar_solicitudes(
+    estado:    str = Query(None), municipio: str = Query(None),
+    busqueda:  str = Query(None), page: int = Query(1, ge=1),
+    per_page:  int = Query(10, ge=1, le=100),
+    db: Session = Depends(get_db)
+):
+    q = db.query(Solicitud).options(
+        joinedload(Solicitud.ciudadano), joinedload(Solicitud.servicio))
+    if estado:    q = q.filter(Solicitud.estado == estado)
+    if municipio: q = q.join(Ciudadano).filter(Ciudadano.municipio.ilike(f"%{municipio}%"))
+    if busqueda:
+        t = f"%{busqueda}%"
+        q = q.join(Ciudadano).filter(or_(
+            Ciudadano.nombre.ilike(t), Ciudadano.apellido.ilike(t)))
+    total = q.count()
+    items = q.offset((page-1)*per_page).limit(per_page).all()
+    return {"total": total, "pagina": page, "por_pagina": per_page,
+            "paginas": (total+per_page-1)//per_page, "datos": items}
+
+@router.get("/exportar/csv")
+def exportar_csv(estado: str = Query(None), db: Session = Depends(get_db)):
+    q = db.query(Solicitud).options(
+        joinedload(Solicitud.ciudadano), joinedload(Solicitud.servicio))
+    if estado: q = q.filter(Solicitud.estado == estado)
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(["ID","Ciudadano","Documento","Municipio",
+                     "Servicio","Categoria","Estado","Fecha"])
+    for s in q.all():
+        writer.writerow([s.id, f"{s.ciudadano.nombre} {s.ciudadano.apellido}",
+            s.ciudadano.numero_documento, s.ciudadano.municipio,
+            s.servicio.nombre, s.servicio.categoria, s.estado,
+            s.fecha_solicitud.strftime("%Y-%m-%d %H:%M")])
+    output.seek(0)
+    return StreamingResponse(iter([output.getvalue()]), media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=solicitudes.csv"})</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="entregable-box">
+          <div class="ent-title">✅ Entregables Backend Semana 6</div>
+          <ul>
+            <li>GET /solicitudes/buscar con filtro de estado y metadatos de paginación</li>
+            <li>Búsqueda combinada (estado + municipio) con resultados correctos</li>
+            <li>CSV descargado con datos reales abierto en Excel</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-6-fe">
+        <div class="fe-intro">
+          <div class="fe-icon">🟩</div>
+          <div>
+            <div class="fe-title">Frontend 4 — Búsqueda en tiempo real y descarga CSV</div>
+            <div class="fe-desc">Agregar una barra de búsqueda con filtro de estado y un botón que descarga el reporte CSV directamente desde el navegador.</div>
+          </div>
+        </div>
+        <div class="fe-concepts">
+          <div class="fc-title">Conceptos nuevos esta semana</div>
+          <div class="fc-grid">
+            <div class="fc-card"><div class="fc-term">debounce</div><div class="fc-def">Esperar que el usuario deje de escribir antes de buscar (evita peticiones innecesarias)</div></div>
+            <div class="fc-card"><div class="fc-term">URLSearchParams</div><div class="fc-def">Construir query strings de forma limpia para los filtros de la API</div></div>
+            <div class="fc-card"><div class="fc-term">Descarga de archivos</div><div class="fc-def">Usar un enlace dinámico para descargar el CSV desde el navegador</div></div>
+            <div class="fc-card"><div class="fc-term">Paginación</div><div class="fc-def">Botones Anterior/Siguiente que envían page= a la API</div></div>
+          </div>
+        </div>
+        <div class="steps-wrap">
+          <div class="step fe-step">
+            <div class="step-header"><span class="step-letter fe-letter">1</span><span class="step-title">HTML — barra de búsqueda y botón CSV</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">html · agregar en index.html</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>&lt;!-- Después del encabezado, antes de la lista de servicios --&gt;
+&lt;div class="flex gap-3 mb-6 flex-wrap"&gt;
+  &lt;input id="busqueda-input" type="text" placeholder="Buscar ciudadano..."
+         class="border rounded p-2 text-sm flex-1 min-w-48"
+         oninput="buscarConDebounce()"&gt;
+  &lt;select id="filtro-estado"
+          class="border rounded p-2 text-sm"
+          onchange="buscarSolicitudes(1)"&gt;
+    &lt;option value=""&gt;Todos los estados&lt;/option&gt;
+    &lt;option value="pendiente"&gt;Pendiente&lt;/option&gt;
+    &lt;option value="en_proceso"&gt;En proceso&lt;/option&gt;
+    &lt;option value="completado"&gt;Completado&lt;/option&gt;
+    &lt;option value="rechazado"&gt;Rechazado&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;button onclick="descargarCSV()"
+          class="bg-green-700 text-white px-4 py-2 rounded text-sm hover:bg-green-800"&gt;
+    ⬇ Descargar CSV
+  &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div id="resultados-busqueda"&gt;&lt;/div&gt;
+&lt;div id="paginacion" class="flex gap-2 mt-4 justify-center"&gt;&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="step fe-step">
+            <div class="step-header"><span class="step-letter fe-letter">2</span><span class="step-title">JS — búsqueda con debounce y descarga CSV</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">javascript · agregar al final de app.js</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>let _debounceTimer = null;
+let _paginaActual  = 1;
+
+// ── DEBOUNCE — esperar 500ms antes de buscar ───────────────
+function buscarConDebounce() {
+  clearTimeout(_debounceTimer);
+  _debounceTimer = setTimeout(() => buscarSolicitudes(1), 500);
+}
+
+// ── BUSCAR SOLICITUDES CON FILTROS ────────────────────────
+async function buscarSolicitudes(page) {
+  _paginaActual = page || 1;
+  const busqueda = document.getElementById("busqueda-input").value;
+  const estado   = document.getElementById("filtro-estado").value;
+
+  // Construir query string
+  const params = new URLSearchParams({ page: _paginaActual, per_page: 6 });
+  if (busqueda) params.append("busqueda", busqueda);
+  if (estado)   params.append("estado", estado);
+
+  const contenedor = document.getElementById("resultados-busqueda");
+  contenedor.innerHTML = "&lt;p class='text-gray-400 text-sm'&gt;Buscando...&lt;/p&gt;";
+
+  try {
+    const r = await fetch(`${API_URL}/solicitudes/buscar?${params}`,
+      { headers: headersAuth() });
+    const data = await r.json();
+
+    if (data.datos.length === 0) {
+      contenedor.innerHTML = "&lt;p class='text-gray-400 text-sm'&gt;Sin resultados.&lt;/p&gt;";
+      document.getElementById("paginacion").innerHTML = ""; return;
+    }
+
+    contenedor.innerHTML = `
+      &lt;p class='text-sm text-gray-500 mb-3'&gt;
+        ${data.total} resultado(s) · Página ${data.pagina} de ${data.paginas}
+      &lt;/p&gt;
+      &lt;div class='grid grid-cols-1 md:grid-cols-2 gap-3'&gt;
+        ${data.datos.map(s =&gt; `
+          &lt;div class='bg-white rounded shadow p-4 border border-gray-100'&gt;
+            &lt;div class='flex justify-between items-start mb-1'&gt;
+              &lt;span class='font-medium text-sm'&gt;
+                ${s.ciudadano.nombre} ${s.ciudadano.apellido}
+              &lt;/span&gt;
+              ${badgeEstado(s.estado)}
+            &lt;/div&gt;
+            &lt;div class='text-xs text-gray-500'&gt;
+              📋 ${s.servicio.nombre} · 📍 ${s.ciudadano.correo}
+            &lt;/div&gt;
+          &lt;/div&gt;
+        `).join("")}
+      &lt;/div&gt;`;
+
+    // Paginación
+    const pag = document.getElementById("paginacion");
+    pag.innerHTML = `
+      &lt;button onclick="buscarSolicitudes(${page-1})"
+              ${page<=1?"disabled":""}
+              class="px-3 py-1 rounded border text-sm
+                     ${page<=1?"opacity-40 cursor-not-allowed":"hover:bg-gray-100"}"&gt;
+        ← Anterior
+      &lt;/button&gt;
+      &lt;span class='text-sm text-gray-500 self-center'&gt;${page} / ${data.paginas}&lt;/span&gt;
+      &lt;button onclick="buscarSolicitudes(${page+1})"
+              ${page>=data.paginas?"disabled":""}
+              class="px-3 py-1 rounded border text-sm
+                     ${page>=data.paginas?"opacity-40 cursor-not-allowed":"hover:bg-gray-100"}"&gt;
+        Siguiente →
+      &lt;/button&gt;`;
+
+  } catch(e) {
+    contenedor.innerHTML = "&lt;p class='text-red-500 text-sm'&gt;Error de conexión.&lt;/p&gt;";
+  }
+}
+
+// ── DESCARGAR CSV ─────────────────────────────────────────
+async function descargarCSV() {
+  const estado = document.getElementById("filtro-estado").value;
+  const params = new URLSearchParams();
+  if (estado) params.append("estado", estado);
+  const url = `${API_URL}/solicitudes/exportar/csv?${params}`;
+
+  // Crear un enlace temporal y hacer clic automáticamente
+  const a = document.createElement("a");
+  a.href = url; a.download = "solicitudes.csv";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="entregable-box fe-entregable">
+          <div class="ent-title">✅ Entregables Frontend Semana 4</div>
+          <ul>
+            <li>Captura de la búsqueda funcionando con resultados filtrados</li>
+            <li>Captura de la paginación con Anterior/Siguiente</li>
+            <li>Archivo CSV descargado con datos reales</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SEMANA 7 ══════════════════════════════════════════════ -->
+  <section class="week-section" id="sem7">
+    <div class="week-header both">
+      <div class="wh-left">
+        <div class="week-num">Semana 7</div>
+        <div class="week-title">Proyecto Integrador · Frontend 5: Panel Admin y Navegación</div>
+        <div class="week-sub">Módulo 7 · Backend 4h + Frontend 3h</div>
+      </div>
+      <div class="week-tags"><span class="tag-be">Backend</span><span class="tag-fe">Frontend 5</span></div>
+    </div>
+    <div class="week-body">
+      <div class="tab-bar" data-week="7">
+        <button class="tab-btn active" data-tab="be">⬛ Backend — Integrador</button>
+        <button class="tab-btn" data-tab="fe">🟩 Frontend 5 — Panel admin + navegación</button>
+      </div>
+
+      <div class="tab-content active" id="tab-7-be">
+        <div class="objetivo-box"><strong>Resultado:</strong> Sistema completo funcionando: 15 endpoints, JWT, CRUD, relaciones, filtros y CSV. Repositorio organizado en GitHub.</div>
+        <div class="steps-wrap">
+          <div class="step">
+            <div class="step-header"><span class="step-letter">✔</span><span class="step-title">Checklist del sistema completo</span></div>
+            <div class="checklist">
+              <div class="cl-item"><span class="cl-check">✓</span><span>POST /auth/registro — registro público</span></div>
+              <div class="cl-item"><span class="cl-check">✓</span><span>POST /auth/login — token JWT</span></div>
+              <div class="cl-item"><span class="cl-check">✓</span><span>GET /ciudadanos/me — perfil autenticado</span></div>
+              <div class="cl-item"><span class="cl-check">✓</span><span>GET /servicios/ — listado público</span></div>
+              <div class="cl-item"><span class="cl-check">✓</span><span>POST /servicios/ — crear servicio</span></div>
+              <div class="cl-item"><span class="cl-check">✓</span><span>PUT/PATCH /servicios/{id} — actualizar</span></div>
+              <div class="cl-item"><span class="cl-check">✓</span><span>DELETE /servicios/{id} — borrado lógico</span></div>
+              <div class="cl-item"><span class="cl-check">✓</span><span>GET /servicios/buscar — filtros</span></div>
+              <div class="cl-item"><span class="cl-check">✓</span><span>POST /solicitudes/ — crear con validaciones</span></div>
+              <div class="cl-item"><span class="cl-check">✓</span><span>GET /solicitudes/mis-solicitudes — datos anidados</span></div>
+              <div class="cl-item"><span class="cl-check">✓</span><span>GET /solicitudes/ — listado paginado</span></div>
+              <div class="cl-item"><span class="cl-check">✓</span><span>PATCH /solicitudes/{id}/estado — cambiar estado</span></div>
+              <div class="cl-item"><span class="cl-check">✓</span><span>GET /solicitudes/buscar — filtros combinados</span></div>
+              <div class="cl-item"><span class="cl-check">✓</span><span>GET /solicitudes/exportar/csv — reporte</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="entregable-box">
+          <div class="ent-title">✅ Entregables Backend Semana 7</div>
+          <ul>
+            <li>Repositorio GitHub con estructura completa y README</li>
+            <li>Captura de /docs con todos los endpoints visibles</li>
+            <li>.env.example en lugar del .env real</li>
+            <li>Flujo completo en Swagger: registro → login → crear solicitud → exportar CSV</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-7-fe">
+        <div class="fe-intro">
+          <div class="fe-icon">🟩</div>
+          <div>
+            <div class="fe-title">Frontend 5 — Navegación entre vistas y panel de administración</div>
+            <div class="fe-desc">Convertir el frontend en una mini SPA con navegación por pestañas y un panel admin que permite cambiar el estado de cualquier solicitud.</div>
+          </div>
+        </div>
+        <div class="fe-concepts">
+          <div class="fc-title">Conceptos nuevos esta semana</div>
+          <div class="fc-grid">
+            <div class="fc-card"><div class="fc-term">SPA con hash</div><div class="fc-def">Navegación entre vistas sin recargar la página usando el hash (#) de la URL</div></div>
+            <div class="fc-card"><div class="fc-term">Rol en el token</div><div class="fc-def">Decodificar el JWT en el cliente para saber si el usuario es admin</div></div>
+            <div class="fc-card"><div class="fc-term">PATCH desde JS</div><div class="fc-def">Enviar petición PATCH con el nuevo estado directamente desde la tabla</div></div>
+            <div class="fc-card"><div class="fc-term">Menú dinámico</div><div class="fc-def">Mostrar u ocultar opciones del menú según el rol del usuario</div></div>
+          </div>
+        </div>
+        <div class="steps-wrap">
+          <div class="step fe-step">
+            <div class="step-header"><span class="step-letter fe-letter">1</span><span class="step-title">Navegación por pestañas y menú dinámico</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">html · nav en index.html</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>&lt;!-- Dentro del &lt;header&gt; --&gt;
+&lt;nav id="nav-menu" class="flex gap-1 mt-3 flex-wrap"&gt;
+  &lt;a href="#servicios"
+     class="nav-link px-3 py-1 rounded text-sm text-blue-200 hover:bg-blue-700"&gt;
+     Servicios
+  &lt;/a&gt;
+  &lt;a href="#mis-solicitudes" id="nav-mis-sol"
+     class="nav-link hidden px-3 py-1 rounded text-sm text-blue-200 hover:bg-blue-700"&gt;
+     Mis solicitudes
+  &lt;/a&gt;
+  &lt;a href="#admin" id="nav-admin"
+     class="nav-link hidden px-3 py-1 rounded text-sm text-yellow-300 hover:bg-blue-700"&gt;
+     👑 Admin
+  &lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;!-- En &lt;main&gt;, cada vista tiene un id --&gt;
+&lt;div id="vista-servicios"&gt;   ...lista de servicios... &lt;/div&gt;
+&lt;div id="vista-mis-solicitudes" class="hidden"&gt; ...mis solicitudes... &lt;/div&gt;
+&lt;div id="vista-admin" class="hidden"&gt;
+  &lt;h2 class="text-xl font-semibold text-gray-700 mb-4"&gt;Panel de Administración&lt;/h2&gt;
+  &lt;div id="tabla-admin"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="step fe-step">
+            <div class="step-header"><span class="step-letter fe-letter">2</span><span class="step-title">JS — router, decodificar token y panel admin</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">javascript · agregar al final de app.js</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code">// ── DECODIFICAR PAYLOAD DEL JWT ───────────────────────────
+function getPayload() {
+  const token = getToken();
+  if (!token) return null;
+  try {
+    // El payload es la parte central del token (Base64)
+    const base64 = token.split(".")[1];
+    return JSON.parse(atob(base64));
+  } catch { return null; }
+}
+
+function esAdmin() {
+  const p = getPayload();
+  return p && p.rol === "admin";
+}
+
+// ── ROUTER SIMPLE CON HASH ────────────────────────────────
+const vistas = ["servicios", "mis-solicitudes", "admin"];
+
+function mostrarVista(nombre) {
+  vistas.forEach(v => {
+    const el = document.getElementById(`vista-${v}`);
+    if (el) el.classList.toggle("hidden", v !== nombre);
+  });
+  // Marcar enlace activo
+  document.querySelectorAll(".nav-link").forEach(a => {
+    a.classList.toggle("bg-blue-700", a.getAttribute("href") === `#${nombre}`);
+  });
+  if (nombre === "admin") cargarTablaAdmin();
+}
+
+window.addEventListener("hashchange", () => {
+  const hash = location.hash.replace("#","") || "servicios";
+  mostrarVista(hash);
+});
+
+// ── MENÚ SEGÚN ROL ────────────────────────────────────────
+function actualizarMenu() {
+  const token = getToken();
+  document.getElementById("nav-mis-sol").classList.toggle("hidden", !token);
+  document.getElementById("nav-admin").classList.toggle("hidden", !esAdmin());
+}
+
+// ── PANEL ADMIN — todas las solicitudes ───────────────────
+async function cargarTablaAdmin() {
+  const contenedor = document.getElementById("tabla-admin");
+  contenedor.innerHTML = "&lt;p class='text-gray-400 text-sm'&gt;Cargando...&lt;/p&gt;";
+  try {
+    const r = await fetch(`${API_URL}/solicitudes/?limit=50`, { headers: headersAuth() });
+    const sols = await r.json();
+    if (sols.length === 0) {
+      contenedor.innerHTML = "&lt;p class='text-gray-400'&gt;Sin solicitudes.&lt;/p&gt;"; return;
+    }
+    contenedor.innerHTML = `
+      &lt;div class="bg-white rounded-lg shadow overflow-x-auto"&gt;
+        &lt;table class="w-full text-sm"&gt;
+          &lt;thead class="bg-gray-50 text-gray-500 uppercase text-xs"&gt;
+            &lt;tr&gt;
+              &lt;th class="p-3 text-left"&gt;ID&lt;/th&gt;
+              &lt;th class="p-3 text-left"&gt;Ciudadano&lt;/th&gt;
+              &lt;th class="p-3 text-left"&gt;Servicio&lt;/th&gt;
+              &lt;th class="p-3 text-left"&gt;Estado actual&lt;/th&gt;
+              &lt;th class="p-3 text-left"&gt;Cambiar estado&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody class="divide-y divide-gray-100"&gt;
+            ${sols.map(s =&gt; `
+              &lt;tr class="hover:bg-gray-50"&gt;
+                &lt;td class="p-3 text-gray-400"&gt;#${s.id}&lt;/td&gt;
+                &lt;td class="p-3"&gt;${s.ciudadano.nombre} ${s.ciudadano.apellido}&lt;/td&gt;
+                &lt;td class="p-3 text-gray-600"&gt;${s.servicio.nombre}&lt;/td&gt;
+                &lt;td class="p-3"&gt;${badgeEstado(s.estado)}&lt;/td&gt;
+                &lt;td class="p-3"&gt;
+                  &lt;select onchange="cambiarEstadoAdmin(${s.id}, this.value)"
+                          class="border rounded p-1 text-xs text-gray-700"&gt;
+                    &lt;option value=""&gt;-- cambiar --&lt;/option&gt;
+                    &lt;option value="pendiente"&gt;Pendiente&lt;/option&gt;
+                    &lt;option value="en_proceso"&gt;En proceso&lt;/option&gt;
+                    &lt;option value="completado"&gt;Completado&lt;/option&gt;
+                    &lt;option value="rechazado"&gt;Rechazado&lt;/option&gt;
+                  &lt;/select&gt;
+                &lt;/td&gt;
+              &lt;/tr&gt;
+            `).join("")}
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;`;
+  } catch(e) {
+    contenedor.innerHTML = "&lt;p class='text-red-500'&gt;Error de conexión.&lt;/p&gt;";
+  }
+}
+
+// ── CAMBIAR ESTADO DESDE PANEL ADMIN ─────────────────────
+async function cambiarEstadoAdmin(id, estado) {
+  if (!estado) return;
+  try {
+    const r = await fetch(`${API_URL}/solicitudes/${id}/estado?estado=${estado}`, {
+      method: "PATCH", headers: headersAuth()
+    });
+    if (r.ok) { cargarTablaAdmin(); }
+    else { alert("Error al cambiar estado"); }
+  } catch(e) { alert("Error de conexión"); }
+}
+
+// Actualizar menú al cargar
+actualizarMenu();
+mostrarVista(location.hash.replace("#","") || "servicios");</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="entregable-box fe-entregable">
+          <div class="ent-title">✅ Entregables Frontend Semana 5</div>
+          <ul>
+            <li>Captura de la navegación entre las tres vistas</li>
+            <li>Captura del panel admin con la tabla de todas las solicitudes</li>
+            <li>Captura del menú mostrando "👑 Admin" solo cuando el usuario tiene ese rol</li>
+            <li>Captura de cambio de estado desde el select del panel admin</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SEMANA 8 ══════════════════════════════════════════════ -->
+  <section class="week-section" id="sem8">
+    <div class="week-header fe-only-h">
+      <div class="wh-left">
+        <div class="week-num">Semana 8</div>
+        <div class="week-title">Despliegue, Cierre y Presentación Final</div>
+        <div class="week-sub">Backend en Railway · Frontend en GitHub Pages · 3 horas</div>
+      </div>
+      <div class="week-tags"><span class="tag-fe">Despliegue</span></div>
+    </div>
+    <div class="week-body">
+      <div class="tab-bar" data-week="8">
+        <button class="tab-btn active" data-tab="be">🚀 Despliegue Backend</button>
+        <button class="tab-btn" data-tab="fe">🌐 Despliegue Frontend</button>
+      </div>
+
+      <div class="tab-content active" id="tab-8-be">
+        <div class="objetivo-box"><strong>Resultado:</strong> API FastAPI desplegada en Railway con URL pública. Base de datos PostgreSQL en la nube.</div>
+        <div class="steps-wrap">
+          <div class="step">
+            <div class="step-header"><span class="step-letter">A</span><span class="step-title">Preparar el proyecto para Railway</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">bash · archivos necesarios</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code"># 1. Verificar requirements.txt completo
+pip freeze > requirements.txt
+
+# 2. Crear Procfile en la raíz (Railway lo detecta automáticamente)
+# Procfile
+web: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+
+# 3. .env.example (subir este, NO el .env)
+DATABASE_URL=postgresql://user:pass@host:5432/db
+SECRET_KEY=cambiar-en-produccion
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30</code></pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-header"><span class="step-letter">B</span><span class="step-title">Pasos en Railway</span></div>
+            <div class="steps-adapt">
+              <div class="sa-step"><span class="sa-num">1</span><span>Ir a railway.app → New Project → Deploy from GitHub repo</span></div>
+              <div class="sa-step"><span class="sa-num">2</span><span>Seleccionar el repositorio del backend</span></div>
+              <div class="sa-step"><span class="sa-num">3</span><span>Agregar servicio PostgreSQL dentro del mismo proyecto</span></div>
+              <div class="sa-step"><span class="sa-num">4</span><span>En Variables: copiar las variables del .env (Railway auto-configura DATABASE_URL)</span></div>
+              <div class="sa-step"><span class="sa-num">5</span><span>Railway despliega automáticamente al hacer git push</span></div>
+              <div class="sa-step"><span class="sa-num">6</span><span>Copiar la URL pública asignada: https://xxx.up.railway.app</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-8-fe">
+        <div class="objetivo-box"><strong>Resultado:</strong> Frontend conectado a la API en Railway, desplegado en GitHub Pages. Sistema completo accesible desde internet.</div>
+        <div class="steps-wrap">
+          <div class="step fe-step">
+            <div class="step-header"><span class="step-letter fe-letter">A</span><span class="step-title">Cambiar la URL de la API en app.js</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">javascript · frontend/app.js — cambiar esta línea</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code">// ANTES (desarrollo local):
+const API_URL = "http://localhost:8000";
+
+// DESPUÉS (producción en Railway):
+const API_URL = "https://TU-PROYECTO.up.railway.app";</code></pre>
+            </div>
+          </div>
+
+          <div class="step fe-step">
+            <div class="step-header"><span class="step-letter fe-letter">B</span><span class="step-title">Subir frontend a GitHub Pages</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">bash</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code>cd frontend/
+git init
+git add .
+git commit -m "feat: frontend servicios ciudadanos completo"
+git branch -M main
+git remote add origin https://github.com/TU_USUARIO/servicios-frontend.git
+git push -u origin main
+# Activar GitHub Pages: Settings → Pages → main → /root</code></pre>
+            </div>
+          </div>
+
+          <div class="step fe-step">
+            <div class="step-header"><span class="step-letter fe-letter">C</span><span class="step-title">Actualizar CORS en FastAPI para el dominio de GitHub Pages</span></div>
+            <div class="code-block">
+              <div class="code-toolbar"><span class="code-lang">python · app/main.py</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+              <pre><code">app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://TU_USUARIO.github.io",  # Frontend en producción
+        "http://localhost:5500",          # Live Server en desarrollo
+        "http://127.0.0.1:5500",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="entregable-box fe-entregable">
+          <div class="ent-title">✅ Entregables Finales — Semana 8</div>
+          <ul>
+            <li>URL pública de la API en Railway con <code>/docs</code> accesible</li>
+            <li>URL pública del frontend en GitHub Pages funcionando</li>
+            <li>Captura del sistema completo desde internet (no localhost)</li>
+            <li>Repositorio GitHub del backend con README, .env.example y Procfile</li>
+            <li>Presentación al instructor: demostrar el flujo completo en vivo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div>
+        <div class="footer-brand">FastAPI + PostgreSQL · Servicios Ciudadanos</div>
+        <div class="footer-sub">© <span id="footer-year"></span> Ing. Luis Eladio Porras Camargo · SENA ADSO 228118 · CC BY-NC-ND 4.0</div>
+      </div>
+      <div class="footer-tags">
+        <span>FastAPI</span><span>PostgreSQL</span><span>JWT</span>
+        <span>JS Vainilla</span><span>Tailwind</span><span>8 semanas</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
